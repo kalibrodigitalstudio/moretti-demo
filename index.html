@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moretti Modular Contractor — Realizzazioni, Prefabbricati 3D &amp; Storia dal 1967</title>
+  <meta name="description" content="Moretti Modular Contractor: 69 realizzazioni ufficiali con foto e ricostruzioni 3D, menu dedicato ai 20 pezzi prefabbricati con render realistici Blender e visore 3D, e storia interattiva dal 1967." />
+  <link rel="icon" type="image/png" href="assets/images/moretti-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="kl-grain" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       TRANSIZIONE DI CAMBIO PAGINA — ASSEMBLAGGIO MODULARE MORETTI
+       Attiva ESCLUSIVAMENTE nel passaggio tra pagine diverse
+       ==================================================================== -->
+  <div class="page-transition" id="page-transition" aria-hidden="true">
+    <div class="pt-shutter pt-shutter--left">
+      <div class="pt-blueprint-lines"></div>
+    </div>
+    <div class="pt-shutter pt-shutter--right">
+      <div class="pt-blueprint-lines"></div>
+    </div>
+    <div class="pt-beam-top"></div>
+    <div class="pt-plinth-bottom"></div>
+
+    <div class="pt-center-stage">
+      <!-- Portale strutturale animato (Pilastri C.A. + Trave Doppia Pendenza + Gancio Posa Off-Site) -->
+      <svg class="pt-portal-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Cavi autogrù di varo -->
+        <line class="pt-svg-cable" x1="180" y1="0" x2="115" y2="34" stroke="#FA4238" stroke-width="1.5" stroke-dasharray="3 3" />
+        <line class="pt-svg-cable" x1="180" y1="0" x2="245" y2="34" stroke="#FA4238" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle class="pt-svg-hook" cx="180" cy="6" r="4" fill="#FA4238" />
+        <!-- Pilastro sinistro e destro con forcella antisismica -->
+        <path class="pt-svg-col-l" d="M36 138 V40 H44 V50 H52 V40 H60 V138 Z" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="rgba(255,255,255,0.06)" />
+        <path class="pt-svg-col-r" d="M300 138 V40 H308 V50 H316 V40 H324 V138 Z" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="rgba(255,255,255,0.06)" />
+        <!-- Plinti a bicchiere -->
+        <rect x="26" y="138" width="44" height="8" fill="rgba(255,255,255,0.22)" />
+        <rect x="290" y="138" width="44" height="8" fill="rgba(255,255,255,0.22)" />
+        <!-- Trave principale a doppia pendenza che scende in posa -->
+        <polygon class="pt-svg-beam" points="44,44 180,24 316,44 316,52 44,52" fill="rgba(250,66,56,0.20)" stroke="#FA4238" stroke-width="1.8" />
+        <!-- Quota laser orizzontale -->
+        <line x1="68" y1="138" x2="292" y2="138" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="4 4" />
+      </svg>
+
+      <div class="pt-logo-box">
+        <img src="assets/images/moretti-logo-dark.png" alt="Moretti Modular Contractor" class="pt-logo" />
+        <div class="pt-laser-bar"><span></span></div>
+        <div class="pt-meta">
+          <span class="pt-meta__tag">POSA MODULARE OFF-SITE</span>
+          <span class="pt-meta__dest" id="pt-dest-label">REALIZZAZIONI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       HEADER PRINCIPALE — NAVIGAZIONE MACRO-SEZIONI
+       ==================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="topline">
+      <div class="wrap topline__inner">
+        <span class="topline__left"><span class="topline__dot" aria-hidden="true"></span>Fondata a Erbusco nel 1967 · Oltre venti generazioni di costruttori</span>
+        <span class="topline__right">
+          <span>Erbusco · Balocco · Lugano</span>
+          <a href="tel:+390307718111">+39 030 7718111</a>
+          <a href="mailto:info@morettimodular.it">info@morettimodular.it</a>
+        </span>
+      </div>
+    </div>
+
+    <div class="wrap header__inner">
+      <a href="#/" class="brand" aria-label="Home Moretti">
+        <img src="assets/images/moretti-logo.png" alt="Moretti — Building on Human Values" />
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+        <a href="#/" data-route="home">Home</a>
+        <a href="#/realizzazioni" data-route="realizzazioni"><i>I</i>Realizzazioni</a>
+        <a href="#/prefabbricati" data-route="prefabbricati"><i>II</i>Pezzi Prefabbricati</a>
+        <a href="#/azienda" data-route="azienda"><i>III</i>Storia &amp; Azienda</a>
+        <a href="#/contatti" data-route="contatti"><i>IV</i>Contatti</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <!-- ====================================================================
+       MODALE VISORE 3D OPERA
+       ==================================================================== -->
+  <div class="viewer-modal" id="viewer-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title" hidden>
+    <div class="viewer-modal__panel">
+      <div class="viewer-modal__head">
+        <div>
+          <span class="kicker" id="vm-kicker">Ricostruzione 3D · Blender</span>
+          <h3 id="vm-title">Opera</h3>
+        </div>
+        <button class="btn btn--ghost" id="vm-close">Chiudi ✕</button>
+      </div>
+      <div class="viewer-modal__body">
+        <div class="stage">
+          <canvas id="vm-canvas" aria-label="Visore 3D"></canvas>
+          <div class="stage__loader" id="vm-loader">Caricamento modello…</div>
+          <div class="stage__tip" id="vm-tip"></div>
+          <div class="stage__hint">Trascina per ruotare · Rotella per zoom · Clicca un elemento</div>
+        </div>
+        <aside class="viewer-side">
+          <figure class="vm-photo-ref" id="vm-photo-ref"></figure>
+          <div class="ctrl">
+            <label for="vm-explode">Esploso strati</label>
+            <input type="range" id="vm-explode" min="0" max="100" value="0" />
+          </div>
+          <div class="ctrl ctrl--row">
+            <button class="chip" data-vm-cam="isometric">Assonometria</button>
+            <button class="chip" data-vm-cam="elevation">Prospetto</button>
+            <button class="chip" data-vm-cam="plan">Pianta</button>
+            <button class="chip" id="vm-wire">Wireframe</button>
+            <button class="chip is-on" id="vm-rotate">Rotazione</button>
+          </div>
+          <div class="ctrl">
+            <span class="ctrl__title">Strati strutturali</span>
+            <ul class="parts" id="vm-parts"></ul>
+          </div>
+          <div class="ctrl">
+            <span class="ctrl__title">Pezzi Moretti utilizzati</span>
+            <div class="tag-list" id="vm-prefabs"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="wrap footer__grid">
+      <div>
+        <img src="assets/images/moretti-logo-dark.png" alt="Moretti" class="footer__logo" />
+        <p>Immaginare. Progettare. Costruire.<br />Grandi costruzioni prefabbricate multi-materiale chiavi in mano dal 1967.</p>
+      </div>
+      <div>
+        <h4>Sedi &amp; Stabilimenti</h4>
+        <p>Via Gandhi, 9 — 25030 Erbusco (BS)<br />Stabilimento di Balocco (VC)<br />Sede Internazionale di Lugano (CH)</p>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <p><a href="tel:+390307718111">+39 030 7718111</a><br /><a href="mailto:info@morettimodular.it">info@morettimodular.it</a></p>
+      </div>
+      <div>
+        <h4>Certificazioni</h4>
+        <p>UNI EN ISO 9001 · UNI ISO 45001<br />Marcatura CE · 5 EPD · PEFC CoC<br />SOA OG1 VIII · OS13 VIII · OS32 VII</p>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>© Moretti srl · P.IVA 02578440980 · REA BS 461519 · Cap. Soc. € 5.000.000</span>
+      <span>Dati e foto: morettimodular.it · Render realistici &amp; Modelli 3D: Blender 5.3</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/models-bundle.js"></script>
+  <script src="js/arch3d.js"></script>
+  <script src="js/presentation.js"></script>
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+  <script src="js/mappa.js"></script>
+  <script src="js/riavvolgi.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/plans.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
