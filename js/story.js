@@ -223,7 +223,14 @@
     const pieces = ['dallone', 'volte-cantina', 'trave-legno-lamellare', 'pilastro-scasso'].map((id) => prefabById[id]).filter(Boolean);
 
     const rw = global.MorettiRiavvolgi ? global.MorettiRiavvolgi.sectionHTML() : '';
-    return `
+    // con il film "Riavvolgi" la foto di Petra e il titolo fanno da copertina del film stesso
+    const prologue = rw ? `
+      <section class="prologue prologue--evo">
+        <div class="wrap prologue__in">
+          <p class="prologue__eyebrow">Sei passaggi dell’architettura, sei valori</p>
+        </div>
+        <ol class="wrap evo" aria-label="L’evoluzione dell’architettura Moretti">${strip}</ol>
+      </section>` : `
       <section class="prologue">
         <div class="wrap prologue__in">
           <div class="prologue__txt">
@@ -246,8 +253,9 @@
           </figure>
         </div>
         <ol class="wrap evo" aria-label="L’evoluzione dell’architettura Moretti">${strip}</ol>
-      </section>
-
+      </section>`;
+    return `
+      ${rw ? '' : prologue}
       ${global.MorettiMappa ? global.MorettiMappa.sectionHTML(Object.values(projectById), rw ? { film: false, replace: rw } : {}) : `
       <section class="doc" id="racconto" aria-label="Documentario: una strada dal 1903 a oggi, fino a Moretti">
         <div class="doc__pin">
@@ -275,6 +283,7 @@
           <div class="doc__speed" aria-hidden="true"></div>
         </div>
       </section>`}
+      ${rw ? prologue : ''}
 
       ${global.MorettiMappa ? '' : `
       <section class="section epilogue">
@@ -300,7 +309,14 @@
 
   function initHome(root) {
     const reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    requestAnimationFrame(() => root.querySelector('.prologue')?.classList.add('is-in'));
+    // la striscia dell'evoluzione si anima quando entra in vista (sotto il film, se c'è)
+    const pro = root.querySelector('.prologue');
+    if (pro && 'IntersectionObserver' in global) {
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { pro.classList.add('is-in'); io.disconnect(); }
+      }, { rootMargin: '0px 0px -15% 0px' });
+      io.observe(pro);
+    } else if (pro) requestAnimationFrame(() => pro.classList.add('is-in'));
     const scrollTo = (el) => el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 
     root.querySelector('[data-scroll-story]')?.addEventListener('click', (e) => {

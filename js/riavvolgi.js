@@ -66,6 +66,25 @@
           <canvas class="rw__canvas" aria-hidden="true"></canvas>
           <div class="rw__shade" aria-hidden="true"></div>
 
+          <!-- copertina: la foto vera di Petra; scorrendo si scioglie nel primo fotogramma del film -->
+          <div class="rw__cover" aria-hidden="true">
+            <img class="rw__cover-img" src="assets/images/winery-petra.jpg" alt="" decoding="async" fetchpriority="high" />
+            <div class="rw__cover-shade"></div>
+          </div>
+          <div class="rw__intro">
+            <div class="rw__brand">
+              <canvas class="rw__logo" role="img" aria-label="Marchio Moretti"></canvas>
+              <p class="rw__word" aria-label="Moretti — Building on human values"><b aria-hidden="true">${'MORETTI'.split('').map((l, k) => `<span style="--k:${k}">${l}</span>`).join('')}</b><small aria-hidden="true">Building on human values</small></p>
+            </div>
+            <p class="rw__eyebrow">Erbusco, dal 1967 · Cantina Petra, Suvereto</p>
+            <h1 class="rw__h1">Costruiamo su <em>valori umani.</em></h1>
+            <p class="rw__lead">Questa è Petra, finita. Scorri e riavvolgiamo il nastro: il cantiere, il viaggio fino a Erbusco, la fabbrica dove ogni parte è nata.</p>
+            <div class="rw__acts">
+              <button type="button" class="btn btn--red" data-rw-start>Riavvolgi il film</button>
+              <a class="rw__link" href="#/realizzazioni">Vai alle opere →</a>
+            </div>
+          </div>
+
           <div class="rw__tape" aria-hidden="true">
             <span class="rw__rew">◀◀</span><span class="rw__rew-l">Riavvolgi</span>
             <span class="rw__tc">00:00:00</span>
@@ -161,6 +180,38 @@
     const reduce = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hd0 = document.getElementById('site-header');
     sec.style.setProperty('--rw-top', (hd0 ? hd0.offsetHeight : 0) + 'px');
+
+    // copertina: foto di Petra + logo 3D, prima che parta il film
+    const COVER = 1.4;                                   // lunghezza della copertina, in schermate
+    const cover = sec.querySelector('.rw__cover');
+    const coverImg = sec.querySelector('.rw__cover-img');
+    const intro = sec.querySelector('.rw__intro');
+    const brand = sec.querySelector('.rw__brand');
+    const introTxt = [...sec.querySelectorAll('.rw__eyebrow, .rw__h1, .rw__lead, .rw__acts')];
+    let logo = null;
+    const mountLogo = () => {
+      if (logo || !alive || !global.MorettiLogo3D) return;
+      try { logo = global.MorettiLogo3D.mount(sec.querySelector('.rw__logo')); } catch (e) { return; }
+      logo.setProgress(coverCur);
+      if (coverCur < 0.02) setTimeout(() => logo && logo.intro(), reduce ? 0 : 350);
+    };
+    global.addEventListener('moretti-logo3d', mountLogo);
+    requestAnimationFrame(() => sec.classList.add('is-in'));
+    // finita l'entrata, i testi seguono lo scorrimento senza ritardi di transizione
+    const readyT = setTimeout(() => sec.classList.add('is-ready'), reduce ? 0 : 2000);
+    // l'intestazione cambia altezza (font, menu, scorrimento): il film resta attaccato sotto, senza fessure
+    let hdRO = null;
+    if (hd0 && 'ResizeObserver' in global) {
+      let lastH = hd0.offsetHeight;
+      hdRO = new ResizeObserver(() => {
+        const h = hd0.offsetHeight;
+        if (h === lastH) return;
+        lastH = h;
+        sec.style.setProperty('--rw-top', h + 'px');
+        global.ScrollTrigger.refresh();
+      });
+      hdRO.observe(hd0);
+    }
 
     // fotogrammi: versione mobile sotto i 900 px
     const dir = BASE + (global.innerWidth < 900 ? 'm/' : 'd/');
@@ -269,8 +320,31 @@
       fill.style.transform = `scaleY(${((f - 1) / (N - 1)).toFixed(4)})`;
     }
 
-    // scorrimento -> fotogramma, con inseguimento morbido
+    // copertina: t = 0 foto + logo in fil di ferro · 0.55 logo pieno · 1 la foto è diventata il film
+    let coverCur = 0, coverTarget = 0;
+    const band = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+    function setCover(t) {
+      coverCur = t;
+      if (logo) logo.setProgress(t);
+      const out = band(t, 0.42, 0.78);                 // testi e logo escono
+      const melt = band(t, 0.5, 0.97);                 // la foto si scioglie nel fotogramma 1
+      introTxt.forEach((el, k) => {
+        const o = band(t, 0.3 + k * 0.04, 0.62 + k * 0.04);
+        // a o = 0 decide il CSS (entrata della pagina); dopo, lo scorrimento
+        el.style.opacity = o > 0 ? (1 - o).toFixed(3) : '';
+        el.style.transform = o > 0 ? `translate3d(0, ${(-36 * o).toFixed(1)}px, 0)` : '';
+      });
+      brand.style.opacity = (1 - out).toFixed(3);
+      brand.style.transform = `translate3d(0, ${(-60 * out).toFixed(1)}px, 0) scale(${(1 + 0.12 * band(t, 0, 0.55) - 0.25 * out).toFixed(3)})`;
+      intro.style.visibility = out >= 1 ? 'hidden' : '';
+      coverImg.style.transform = `scale(${(1.02 + 0.1 * t).toFixed(4)})`;
+      cover.style.opacity = (1 - melt).toFixed(3);
+      sec.classList.toggle('is-cover', t < 0.96);
+    }
+
+    // scorrimento -> copertina, poi fotogramma, con inseguimento morbido
     let replaying = null, playedOnce = false, hold = false;
+    const coverPx = () => COVER * (sec.querySelector('.rw__pin').offsetHeight || global.innerHeight);
     const st = global.ScrollTrigger.create({
       trigger: sec,
       start: () => 'top ' + (parseFloat(sec.style.getPropertyValue('--rw-top')) || 0) + 'px',
@@ -279,7 +353,9 @@
       onUpdate(self) {
         if (replaying) { replaying.kill(); replaying = null; sec.classList.remove('is-replaying'); }
         hold = false;
-        target = 1 + self.progress * (N - 1);
+        const dist = Math.max(1, self.end - self.start), done = self.progress * dist, c = coverPx();
+        coverTarget = Math.min(1, done / c);
+        target = 1 + Math.max(0, (done - c) / (dist - c)) * (N - 1);
         if (self.progress > 0.995 && !playedOnce && !reduce) {
           playedOnce = true;
           gsap.delayedCall(0.9, () => { if (st.progress > 0.99) replay(); });
@@ -287,12 +363,18 @@
       },
     });
     const tick = () => {
+      const k = reduce ? 1 : 1 - Math.pow(1 - 0.18, gsap.ticker.deltaRatio(60));   // uguale a 30, 60 o 144 Hz
+      if (Math.abs(coverTarget - coverCur) > 0.0005) setCover(coverCur + (coverTarget - coverCur) * k);
       if (replaying || hold) return;
-      if (Math.abs(target - cur) > 0.05) {
-        const k = reduce ? 1 : 1 - Math.pow(1 - 0.18, gsap.ticker.deltaRatio(60));   // uguale a 30, 60 o 144 Hz
-        setFrame(cur + (target - cur) * k);
-      }
+      if (Math.abs(target - cur) > 0.05) setFrame(cur + (target - cur) * k);
     };
+    // "Riavvolgi il film": salta alla fine della copertina
+    const startBtn = sec.querySelector('[data-rw-start]');
+    const onStart = (e) => {
+      e.preventDefault();
+      global.scrollTo({ top: st.start + coverPx() + 2, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    startBtn?.addEventListener('click', onStart);
     gsap.ticker.add(tick);
 
     // il finale: il nastro torna avanti e Petra si ricostruisce
@@ -321,9 +403,16 @@
     global.addEventListener('resize', onResize);
     resize();
     setFrame(1);
+    setCover(0);
+    mountLogo();
 
     return () => {
       alive = false;
+      global.removeEventListener('moretti-logo3d', mountLogo);
+      if (hdRO) hdRO.disconnect();
+      clearTimeout(readyT);
+      startBtn?.removeEventListener('click', onStart);
+      if (logo) { logo.destroy(); logo = null; }
       st.kill();
       gsap.ticker.remove(tick);
       if (replaying) replaying.kill();
