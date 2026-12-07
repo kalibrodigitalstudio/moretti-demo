@@ -888,6 +888,14 @@ main:focus { outline: none; }
   font-weight: 700;
   font-size: .92rem;
 }
+.pf-card__n b { position: relative; font-weight: inherit; }
+/* anello che si riempie mentre la card attraversa lo schermo (solo nel catalogo) */
+.pf-card__ring { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); transform: rotate(-90deg); overflow: visible; display: none; }
+.pf-card__ring.is-tracked { display: block; }
+.pf-card__ring circle { fill: none; stroke-width: 3; }
+.pf-card__ring-bg { stroke: rgba(247, 244, 237, .38); }
+.pf-card__ring-fg { stroke: #FA4238; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.pf-card.is-read .pf-card__n { background: #FA4238; color: #fff; transition: background .35s var(--ease), color .35s var(--ease); }
 .pf-card__tag3d {
   position: absolute; bottom: 12px; right: 12px;
   border-radius: 999px;
@@ -3370,7 +3378,42 @@ html.is-bigtext { font-size: 112.5%; }
 }
 .cm-toast__ico { width: 15px; height: 15px; fill: none; stroke: #FA4238; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Barra anteprima privata (preview B2B, non indicizzata) */
+/* ==========================================================================
+   CURSORE MAGNETICO — js/cursor.js (solo mouse, non con "riduci movimento")
+   ========================================================================== */
+html.has-mc, html.has-mc * { cursor: none !important; }
+html.has-mc.mc-native, html.has-mc.mc-native * { cursor: revert !important; }
+html.has-mc input, html.has-mc textarea, html.has-mc select, html.has-mc iframe, html.has-mc .stage,
+html.has-mc .stage *, html.has-mc [contenteditable="true"], html.has-mc [data-native-cursor] { cursor: revert !important; }
+
+.mc { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+.mc__box, .mc__dot { position: absolute; left: 0; top: 0; will-change: transform; }
+.mc__box { width: 24px; height: 24px; }
+.mc__c { position: absolute; width: 8px; height: 8px; border: 0 solid #FA4238; transition: width .3s var(--ease), height .3s var(--ease); }
+.mc__c--tl { left: 0; top: 0; border-width: 2px 0 0 2px; }
+.mc__c--tr { right: 0; top: 0; border-width: 2px 2px 0 0; }
+.mc__c--bl { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
+.mc__c--br { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+.mc.is-locked .mc__c { width: 11px; height: 11px; }
+.mc__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #FA4238; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
+/* angoli leggibili anche sul film scuro e sulle foto */
+.mc__c { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .55)); }
+
+/* Riavvolgi · finale: la gru posa il marchio e completa il logo Moretti */
+.rw { height: calc(1100vh + 140vh + 240vh); }
+.rw__fin { position: absolute; inset: 0; z-index: 6; background: var(--paper, #F5F6F8); color: var(--ink, #14161A); opacity: 0; visibility: hidden; }
+.rw__fin-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.rw__fin-txt { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vh, 64px); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; opacity: 0; }
+.rw__fin-h { font: 500 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f-serif); color: var(--ink, #14161A); }
+.rw__fin-h em { font-style: italic; color: var(--red); }
+.rw__fin-cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; }
+.rw__fin .rw__replay { color: var(--ink, #14161A); border-color: rgba(20, 22, 26, .3); }
+.rw__fin .rw__replay:hover { border-color: var(--ink, #14161A); background: rgba(20, 22, 26, .05); }
+.rw.is-fin .rw__tape, .rw.is-fin .rw__rail, .rw.is-fin .rw__caps { opacity: 0; pointer-events: none; }
+@media (max-width: 900px) {
+  .rw { height: calc(860vh + 140vh + 240vh); }
+}
+
 .preview-bar {
   background: var(--basalt);
   color: #EDEAE3;

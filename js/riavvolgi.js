@@ -147,6 +147,71 @@
             </svg>
           </div>
 
+          <!-- finale: la gru posa il marchio e completa il logo Moretti -->
+          <div class="rw__fin" aria-hidden="true">
+            <svg class="rw__fin-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <pattern id="rwf-lat" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0 L26 26 M26 0 L0 26" stroke="#434B54" stroke-width="2.2" fill="none"/></pattern>
+                <pattern id="rwf-latH" width="30" height="22" patternUnits="userSpaceOnUse"><path d="M0 22 L15 0 L30 22" stroke="#434B54" stroke-width="2" fill="none"/></pattern>
+              </defs>
+              <g transform="translate(0 -40)">
+                <line x1="-400" y1="842" x2="2000" y2="842" stroke="rgba(20,22,26,.18)" stroke-width="2"/>
+                <g class="rwf-crane">
+                  <rect x="1372" y="150" width="56" height="692" fill="url(#rwf-lat)" stroke="#434B54" stroke-width="4"/>
+                  <rect x="1350" y="830" width="100" height="14" fill="#434B54"/>
+                  <rect x="1356" y="112" width="88" height="40" fill="#434B54"/>
+                  <rect x="1418" y="124" width="22" height="22" fill="#F5F6F8" opacity=".55"/>
+                  <path d="M1386 112 L1400 26 L1414 112 Z" fill="#434B54"/>
+                  <line x1="1400" y1="28" x2="560" y2="96" stroke="#434B54" stroke-width="3"/>
+                  <line x1="1400" y1="28" x2="1580" y2="96" stroke="#434B54" stroke-width="3"/>
+                  <rect x="120" y="96" width="1260" height="22" fill="url(#rwf-latH)" stroke="#434B54" stroke-width="4"/>
+                  <rect x="120" y="92" width="22" height="30" fill="#FA4238"/>
+                  <rect x="1428" y="96" width="160" height="22" fill="url(#rwf-latH)" stroke="#434B54" stroke-width="4"/>
+                  <rect x="1520" y="118" width="58" height="62" fill="#434B54"/>
+                  <rect x="1520" y="140" width="58" height="8" fill="#FA4238"/>
+                  <rect x="1180" y="68" width="150" height="24" fill="#FA4238"/>
+                  <text x="1255" y="85" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13" letter-spacing="3.5" fill="#fff">MORETTI</text>
+                </g>
+                <g class="rwf-slot" fill="none" stroke="rgba(20,22,26,.32)" stroke-width="2" stroke-dasharray="7 7"></g>
+                <text x="488" y="592" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="186" textLength="770" lengthAdjust="spacingAndGlyphs" fill="#434B54">MORETTI</text>
+                <text class="rwf-motto" x="492" y="660" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="34" textLength="764" lengthAdjust="spacing" fill="#434B54" opacity="0">BUILDING ON HUMAN VALUES</text>
+                <g class="rwf-truck">
+                  <rect x="0" y="738" width="440" height="20" fill="#434B54"/>
+                  <rect x="0" y="672" width="440" height="66" fill="#fff" stroke="#434B54" stroke-width="3"/>
+                  <rect x="0" y="716" width="440" height="9" fill="#FA4238"/>
+                  <text x="30" y="705" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="22" letter-spacing="7" fill="#434B54">MORETTI</text>
+                  <path d="M452 646 H548 Q570 646 576 668 L588 740 V770 H452 Z" fill="#fff" stroke="#434B54" stroke-width="3"/>
+                  <path d="M520 660 H552 Q562 660 566 674 L572 708 H520 Z" fill="#14161A" opacity=".85"/>
+                  <rect x="452" y="730" width="136" height="9" fill="#FA4238"/>
+                  <rect x="440" y="752" width="20" height="10" fill="#434B54"/>
+                  <g fill="#14161A"><circle cx="70" cy="800" r="34"/><circle cx="150" cy="800" r="34"/><circle cx="360" cy="800" r="34"/><circle cx="530" cy="800" r="34"/></g>
+                  <g fill="#828A94"><circle cx="70" cy="800" r="12"/><circle cx="150" cy="800" r="12"/><circle cx="360" cy="800" r="12"/><circle cx="530" cy="800" r="12"/></g>
+                  <rect x="0" y="758" width="440" height="12" fill="#434B54"/>
+                </g>
+                <g class="rwf-swing">
+                  <rect class="rwf-trolley" x="-24" y="118" width="48" height="16" fill="#14161A"/>
+                  <line class="rwf-rope" x1="-6" y1="134" x2="-6" y2="300" stroke="#14161A" stroke-width="2.5"/>
+                  <line class="rwf-rope" x1="6" y1="134" x2="6" y2="300" stroke="#14161A" stroke-width="2.5"/>
+                  <g class="rwf-hook">
+                    <rect x="-20" y="0" width="40" height="34" rx="4" fill="#FA4238"/>
+                    <rect x="-20" y="12" width="40" height="5" fill="#fff" opacity=".7"/>
+                    <path d="M0 34 V52 a14 14 0 1 1 -14 14" fill="none" stroke="#14161A" stroke-width="6" stroke-linecap="round"/>
+                    <g class="rwf-slings" stroke="#14161A" stroke-width="2.5" fill="none"><line x1="0" y1="60" x2="-100" y2="120"/><line x1="0" y1="60" x2="100" y2="120"/></g>
+                  </g>
+                  <g class="rwf-carry"></g>
+                </g>
+                <g class="rwf-mark"></g>
+              </g>
+            </svg>
+            <div class="rw__fin-txt">
+              <h2 class="rw__fin-h">Costruiamo su <em>valori umani.</em></h2>
+              <div class="rw__fin-cta">
+                <a class="btn btn--red" href="#/realizzazioni">Scopri le nostre opere</a>
+                <button type="button" class="rw__replay" data-rw-replay><span aria-hidden="true">▶▶</span> Ricostruisci Petra</button>
+              </div>
+            </div>
+          </div>
+
           <nav class="rw__rail" aria-hidden="true"><ol>${ticks}</ol><i class="rw__rail-fill"></i></nav>
           <p class="rw__hint" aria-hidden="true"><span class="rw__wheel"><i></i></span>Scorri per riavvolgere</p>
         </div>
@@ -176,7 +241,7 @@
     const fill = sec.querySelector('.rw__rail-fill');
     const ticks = [...sec.querySelectorAll('.rw__rail li')];
     const hint = sec.querySelector('.rw__hint');
-    const replayBtn = sec.querySelector('[data-rw-replay]');
+    const replayBtns = [...sec.querySelectorAll('[data-rw-replay]')];
     const reduce = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hd0 = document.getElementById('site-header');
     sec.style.setProperty('--rw-top', (hd0 ? hd0.offsetHeight : 0) + 'px');
@@ -342,8 +407,80 @@
       sec.classList.toggle('is-cover', t < 0.96);
     }
 
+    // finale: la gru prende il marchio dal camion e lo posa accanto alla scritta MORETTI
+    const FIN = 2.4;                                     // lunghezza del finale, in schermate
+    const finPx = () => FIN * (sec.querySelector('.rw__pin').offsetHeight || global.innerHeight);
+    const finEl = sec.querySelector('.rw__fin');
+    const NS = 'http://www.w3.org/2000/svg';
+    const LOGO = [
+      [[0, 0.4], [13, 0.4], [13, 6], [0, 20.8]],
+      [[18.6, 0.6], [23, 0.6], [27.4, 6.6], [14.6, 21.9], [2, 21.9]],
+      [[24.3, 0.6], [36.8, 0.6], [41.8, 7], [41.8, 21.9], [40, 21.9]],
+      [[42.8, 0.4], [56, 0.4], [56, 21.9], [42.8, 21.9]],
+    ];
+    const LP = [...LOGO, ...LOGO.map((p) => p.map(([x, y]) => [x, 45 - y]).reverse())];
+    const MS = 4.1, MW = 56 * MS, MH = 45 * MS;
+    const pts = (p, d = 0) => p.map(([x, y]) => `${(x * MS - MW / 2 + d).toFixed(1)},${(y * MS - MH / 2 + d).toFixed(1)}`).join(' ');
+    const poly = (g, p, d, fillc) => { const e = document.createElementNS(NS, 'polygon'); e.setAttribute('points', pts(p, d)); if (fillc) e.setAttribute('fill', fillc); g.appendChild(e); };
+    const fq = (c) => finEl.querySelector(c);
+    const fSlot = fq('.rwf-slot'), fMark = fq('.rwf-mark'), fCarry = fq('.rwf-carry'), fMarkHome = fMark.parentNode;
+    LP.forEach((p) => poly(fSlot, p, 0));
+    for (let d = 7; d >= 1; d--) LP.forEach((p) => poly(fMark, p, d * 1.4, '#A8261E'));   // spessore del blocco
+    LP.forEach((p) => poly(fMark, p, 0, '#FA4238'));
+    const SLOT = { x: 318, y: 500 };
+    fSlot.setAttribute('transform', `translate(${SLOT.x} ${SLOT.y})`);
+    const TRUCK_STOP = 520, BED = { x: 220, y: 672 - MH / 2 + 2 }, HOOK_TO_MARK = 120 + MH / 2;
+    const fTruck = fq('.rwf-truck'), fTrolley = fq('.rwf-trolley'), fRopes = [...finEl.querySelectorAll('.rwf-rope')];
+    const fHook = fq('.rwf-hook'), fSwing = fq('.rwf-swing'), fSlings = fq('.rwf-slings');
+    const S = { trolley: 1180, hook: 250, truck: -700, carry: 0, placed: 0, swing: 0, slack: 0 };
+    function renderFin() {
+      const tx = S.trolley, hy = S.hook;
+      fTruck.setAttribute('transform', `translate(${S.truck} 0)`);
+      fTrolley.setAttribute('x', tx - 24);
+      fRopes.forEach((r, k) => { const x = tx + (k ? 6 : -6); r.setAttribute('x1', x); r.setAttribute('x2', x); r.setAttribute('y2', hy); });
+      fHook.setAttribute('transform', `translate(${tx} ${hy})`);
+      fSwing.setAttribute('transform', `rotate(${S.swing.toFixed(3)} ${tx} 126)`);
+      fSlings.style.opacity = Math.max(0, 1 - S.slack);
+      if (S.carry > 0.5) {
+        if (fMark.parentNode !== fCarry) fCarry.appendChild(fMark);
+        fMark.setAttribute('transform', `translate(${tx} ${hy + HOOK_TO_MARK})`);
+      } else {
+        if (fMark.parentNode !== fMarkHome) fMarkHome.appendChild(fMark);
+        fMark.setAttribute('transform', S.placed > 0.5 ? `translate(${SLOT.x} ${SLOT.y})` : `translate(${S.truck + BED.x} ${BED.y})`);
+      }
+    }
+    const finTl = gsap.timeline({ paused: true, defaults: { ease: 'none' }, onUpdate: renderFin });
+    finTl.fromTo(fq('.rwf-crane'), { y: -40 }, { y: 0, duration: 10, ease: 'power2.out' }, 0)
+      .to(S, { truck: TRUCK_STOP, duration: 18, ease: 'power2.out' }, 0)                         // il camion entra e si ferma
+      .to(S, { trolley: TRUCK_STOP + BED.x, duration: 14, ease: 'power1.inOut' }, 5)              // il carrello va sopra il camion
+      .to(S, { hook: BED.y - HOOK_TO_MARK, duration: 10, ease: 'power2.inOut' }, 20)              // il gancio scende
+      .set(S, { carry: 1 }, 30)                                                                  // aggancio
+      .to(S, { hook: 150, duration: 12, ease: 'power2.inOut' }, 30)                               // si solleva
+      .to(S, { trolley: SLOT.x, duration: 18, ease: 'power1.inOut' }, 38)                         // verso il logo
+      .to(S, { keyframes: [{ swing: 3.2, duration: 5 }, { swing: -2.2, duration: 5 }, { swing: 1.1, duration: 4 }, { swing: 0, duration: 4 }], ease: 'sine.inOut' }, 39)
+      .to(S, { hook: SLOT.y - HOOK_TO_MARK, duration: 12, ease: 'power3.out' }, 56)               // cala nel posto
+      .to(fSlot, { opacity: 0, duration: 4 }, 64)
+      .set(S, { carry: 0, placed: 1 }, 68)
+      .to(S, { slack: 1, duration: 3 }, 68)
+      .to(S, { hook: 150, duration: 8, ease: 'power2.in' }, 70)                                   // il gancio risale
+      .to(S, { truck: 2100, duration: 12, ease: 'power2.in' }, 68)                                // il camion riparte
+      .to(fq('.rwf-motto'), { opacity: 1, duration: 8 }, 72)
+      .fromTo(fq('.rw__fin-txt'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 10, ease: 'power2.out' }, 80)
+      .to({}, { duration: 6 }, 94);
+    let finCur = 0, finTarget = 0, finHidden = false;
+    function setFin(p) {
+      finCur = p;
+      const vis = finHidden ? 0 : band(p, 0, 0.1);           // la carta copre il film
+      finEl.style.opacity = vis.toFixed(3);
+      finEl.style.visibility = vis <= 0.001 ? 'hidden' : 'visible';
+      sec.classList.toggle('is-fin', vis > 0.5);
+      finEl.setAttribute('aria-hidden', vis > 0.5 ? 'false' : 'true');
+      finTl.progress(band(p, 0.04, 1));
+    }
+    renderFin();
+
     // scorrimento -> copertina, poi fotogramma, con inseguimento morbido
-    let replaying = null, playedOnce = false, hold = false;
+    let replaying = null, hold = false;
     const coverPx = () => COVER * (sec.querySelector('.rw__pin').offsetHeight || global.innerHeight);
     const st = global.ScrollTrigger.create({
       trigger: sec,
@@ -355,16 +492,16 @@
         hold = false;
         const dist = Math.max(1, self.end - self.start), done = self.progress * dist, c = coverPx();
         coverTarget = Math.min(1, done / c);
-        target = 1 + Math.max(0, (done - c) / (dist - c)) * (N - 1);
-        if (self.progress > 0.995 && !playedOnce && !reduce) {
-          playedOnce = true;
-          gsap.delayedCall(0.9, () => { if (st.progress > 0.99) replay(); });
-        }
+        const fp = finPx();
+        target = 1 + Math.min(1, Math.max(0, (done - c) / Math.max(1, dist - c - fp))) * (N - 1);
+        if (finHidden) { finHidden = false; setFin(finCur); }
+        finTarget = Math.min(1, Math.max(0, (done - (dist - fp)) / fp));
       },
     });
     const tick = () => {
       const k = reduce ? 1 : 1 - Math.pow(1 - 0.18, gsap.ticker.deltaRatio(60));   // uguale a 30, 60 o 144 Hz
       if (Math.abs(coverTarget - coverCur) > 0.0005) setCover(coverCur + (coverTarget - coverCur) * k);
+      if (Math.abs(finTarget - finCur) > 0.0005) setFin(finCur + (finTarget - finCur) * k);
       if (replaying || hold) return;
       if (Math.abs(target - cur) > 0.05) setFrame(cur + (target - cur) * k);
     };
@@ -382,6 +519,7 @@
       if (replaying) replaying.kill();
       const o = { f: N };
       sec.classList.add('is-replaying');
+      finHidden = true; setFin(finCur);
       replaying = gsap.to(o, {
         f: 1, duration: 4.2, ease: 'power2.inOut',
         onUpdate: () => setFrame(o.f),
@@ -397,13 +535,14 @@
         },
       });
     }
-    replayBtn?.addEventListener('click', replay);
+    replayBtns.forEach((b) => b.addEventListener('click', replay));
 
     const onResize = () => resize();
     global.addEventListener('resize', onResize);
     resize();
     setFrame(1);
     setCover(0);
+    setFin(0);
     mountLogo();
 
     return () => {
@@ -412,6 +551,8 @@
       if (hdRO) hdRO.disconnect();
       clearTimeout(readyT);
       startBtn?.removeEventListener('click', onStart);
+      replayBtns.forEach((b) => b.removeEventListener('click', replay));
+      finTl.kill();
       if (logo) { logo.destroy(); logo = null; }
       st.kill();
       gsap.ticker.remove(tick);

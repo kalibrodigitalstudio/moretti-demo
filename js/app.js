@@ -189,7 +189,13 @@
       <a class="pf-card" href="#/prefabbricato/${p.id}">
         <div class="pf-card__visual">
           ${img(p.realisticImg, 'Render realistico ' + p.title, p.iconImg)}
-          <span class="pf-card__n">${p.num}</span>
+          <span class="pf-card__n">
+            <svg class="pf-card__ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="pf-card__ring-bg" cx="24" cy="24" r="21" pathLength="1" />
+              <circle class="pf-card__ring-fg" cx="24" cy="24" r="21" pathLength="1" />
+            </svg>
+            <b>${p.num}</b>
+          </span>
           <span class="pf-card__tag3d">Vista Realistica + 3D</span>
         </div>
         <div class="pf-card__body">
@@ -484,6 +490,47 @@
       renderCatalog();
     });
     renderCatalog();
+    cleanupPageListeners = trackCardRings(wrapEl);
+  }
+
+  /* ------------------------------------------------------------------------
+     ANELLO DI AVANZAMENTO SULLE CARD DEI PEZZI
+     Come "track element within viewport" di Motion (offset end end → start start):
+     0 quando il fondo della card entra dal basso, 1 quando la sua cima tocca l'alto.
+     ------------------------------------------------------------------------ */
+  function trackCardRings(root) {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      // la "cima" è il bordo inferiore dell'intestazione fissa, così l'anello si chiude in vista
+      const hd = document.getElementById('site-header');
+      const top = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+      root.querySelectorAll('.pf-card__visual').forEach((v) => {
+        const fg = v.querySelector('.pf-card__ring-fg');
+        if (!fg) return;
+        const r = v.getBoundingClientRect();
+        const span = Math.max(1, vh - top - r.height);
+        const p = Math.min(1, Math.max(0, (vh - r.bottom) / span));
+        fg.style.strokeDashoffset = (1 - p).toFixed(4);
+        fg.style.opacity = p > 0.002 ? 1 : 0;      // a zero il capo arrotondato lascerebbe un puntino
+        fg.parentNode.classList.add('is-tracked');
+        v.parentNode.classList.toggle('is-read', p >= 1);
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    // filtri e ricerca riscrivono la griglia: si ricalcola subito
+    const mo = new MutationObserver(onScroll);
+    mo.observe(root, { childList: true, subtree: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+    return () => {
+      mo.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }
 
   /* ------------------------------------------------------------------------
