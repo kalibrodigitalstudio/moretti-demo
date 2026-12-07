@@ -3262,3 +3262,15 @@ html.is-theater { overflow: hidden; }
 /* 4 · STORIA — didascalia sotto la foto di famiglia: su colonna stretta
    le due voci si impilavano spezzate a metà; ora vanno a capo intere. */
 .kl-hero-photo__meta { flex-wrap: wrap; gap: 2px 16px; }
+
+/* Barra anteprima privata (preview B2B, non indicizzata) */
+.preview-bar {
+  background: var(--basalt);
+  color: #EDEAE3;
+  font-family: var(--f-sans);
+  font-size: 12px;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  text-align: center;
+  padding: 6px 16px;
+}
